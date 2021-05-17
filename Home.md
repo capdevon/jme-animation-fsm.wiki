@@ -108,12 +108,12 @@ AnimatorState run = sm.addState("RunnigState", "running_inPlace");
 
 AnimatorStateTransition idleToRun = idle.addTransition(run);
 // change state when 'isRunning' parameter is equals to true
-// the numerical threshold can be set to zero because it will be ignored
+// the threshold can be set to zero because it will be ignored
 idleToRun.addCondition(AnimatorConditionMode.If, 0, "isRunning"); 
 
 AnimatorStateTransition runToIdle = run.addTransition(idle);
 // change state when 'isRunning' parameter is equals to false
-// the numerical threshold can be set to zero because it will be ignored
+// the threshold can be set to zero because it will be ignored
 runToIdle.addCondition(AnimatorConditionMode.IfNot, 0, "isRunning"); 
 
 // set an initial state.
@@ -146,7 +146,7 @@ public class FootstepsControl extends AbstractControl {
 ```
 
 ## Usage example 3: Trigger parameter
-Trigger variables only work with `AnimatorConditionMode.If`and do not need a threshold value that can be set to 0 as it will be ignored.
+Trigger variables only work with `AnimatorConditionMode.If` and do not need a threshold value that can be set to 0 as it will be ignored.
 If you have to wait for an animation to finish before transitioning to another state, specify in the transition the percentage of completion between 0 and 1 that the animation must perform before changing state.
 
 ```
@@ -162,7 +162,7 @@ AnimatorState jump = sm.addState("JumpState", "jump_inPlace");
 
 AnimatorStateTransition idleToJump = idle.addTransition(jump);
 // changes state when the 'isJumping' parameter is activated by the trigger 
-// the numerical threshold can be set to zero because it will be ignored
+// the threshold can be set to zero because it will be ignored
 runToJump.addCondition(AnimatorConditionMode.If, 0, "isJumping"); 
 
 // execute 90% of the jump animation before returning to idle state
@@ -181,7 +181,6 @@ public class PlayerControl extends AbstractControl implements ActionListener {
 
     @Override
     public void onAction(String name, boolean isPressed, float tpf) {
-            //To change body of generated methods, choose Tools | Templates.
             if (name.equals(InputMapping.JUMP) && isPressed) {
                 animator.setTrigger("isJumping");
             }

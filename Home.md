@@ -1,7 +1,11 @@
 # AnimatorStateMachine
 
 ## Usage Example 1: Int and Float parameters
-Int and Float variables only work with a threshold and
+Variables of type Float can be configured with the following conditions and require a threshold value:
+*  `AnimatorConditionMode.Greater`
+*  `AnimatorConditionMode.Less`
+
+Variables of type Int can be configured with the following conditions and require a threshold value:
 *  `AnimatorConditionMode.Greater`
 *  `AnimatorConditionMode.Less`
 *  `AnimatorConditionMode.Equals`
@@ -28,7 +32,7 @@ AnimatorStateTransition walkToIdle = walk.addTransition(idle);
 // changes state when the 'moveSpeed' parameter is less than 0.8 
 walkToIdle.addCondition(AnimatorConditionMode.Less, 0.8f, "moveSpeed");
 
-// Don't forget to set an initial state.
+// Don't forget to set the initial state.
 sm.setDefaultState(idle);
 ```
 
@@ -36,52 +40,61 @@ Now you can control the state machine through the parameters you defined earlier
 	
 ```
 public class PlayerMovementControl extends AbstractControl {
-	
-	private AnimatorController animator;
-	
-	...
-	
-	@Override
-	public void controlUpdate(float tpf) {
 
-		camera.getDirection(cameraDir).setY(0);
-		camera.getLeft(cameraLeft).setY(0);
+    private Camera camera;
+    private AnimatorController animator;
+    private BetterCharacterControl bcc;
 
-		walkDirection.set(0, 0, 0);
+    private final Quaternion dr = new Quaternion();
+    private final Vector3f cameraDir = new Vector3f();
+    private final Vector3f cameraLeft = new Vector3f();
+    private final Vector3f walkDirection = new Vector3f();
+    private boolean _MoveForward, _MoveBackward, _TurnLeft, _TurnRight;
 
-		if (_MoveForward) {
-			walkDirection.addLocal(cameraDir);
-		} else if (_MoveBackward) {
-			walkDirection.subtractLocal(cameraDir);
-		}
-		if (_TurnLeft) {
-			walkDirection.addLocal(cameraLeft);
-		} else if (_TurnRight) {
-			walkDirection.subtractLocal(cameraLeft);
-		}
+    ...
 
-		walkDirection.normalizeLocal();
-		boolean isMoving = walkDirection.lengthSquared() > 0;
+    @Override
+    public void controlUpdate(float tpf) {
 
-		if (isMoving) {
-			// smooth rotation
-			float angle = FastMath.atan2(walkDirection.x, walkDirection.z);
-			dr.fromAngleNormalAxis(angle, Vector3f.UNIT_Y);
-			spatial.getWorldRotation().slerp(dr, m_TurnSpeed * tpf);
-			bcc.setViewDirection(spatial.getWorldRotation().mult(Vector3f.UNIT_Z));
-		}
-		
-		bcc.setWalkDirection(walkDirection.multLocal(m_MoveSpeed));
-		
-		animator.setFloat("moveSpeed", bcc.getVelocity().length());
-	}
+        camera.getDirection(cameraDir).setY(0);
+        camera.getLeft(cameraLeft).setY(0);
+
+        walkDirection.set(0, 0, 0);
+
+        if (_MoveForward) {
+            walkDirection.addLocal(cameraDir);
+        } else if (_MoveBackward) {
+            walkDirection.subtractLocal(cameraDir);
+        }
+        if (_TurnLeft) {
+            walkDirection.addLocal(cameraLeft);
+        } else if (_TurnRight) {
+            walkDirection.subtractLocal(cameraLeft);
+        }
+
+        walkDirection.normalizeLocal();
+        boolean isMoving = walkDirection.lengthSquared() > 0;
+
+        if (isMoving) {
+            // smooth rotation
+            float angle = FastMath.atan2(walkDirection.x, walkDirection.z);
+            dr.fromAngleNormalAxis(angle, Vector3f.UNIT_Y);
+            spatial.getWorldRotation().slerp(dr, m_TurnSpeed * tpf);
+            bcc.setViewDirection(spatial.getWorldRotation().mult(Vector3f.UNIT_Z));
+        }
+
+        bcc.setWalkDirection(walkDirection.multLocal(m_MoveSpeed));
+
+        animator.setFloat("moveSpeed", bcc.getVelocity().length());
+    }
 }
 
 ```
 
 ## Usage Example 2: Boolean parameter
-Boolean variables only work with `AnimatorConditionMode.If` and `AnimatorConditionMode.IfNot`. 
-
+Variables of type Boolean can be configured with the following conditions and do not need a threshold value that can be set to 0 as it will be ignored:
+*  `AnimatorConditionMode.If`
+*  `AnimatorConditionMode.IfNot`
 ```
 AnimatorController animator = new AnimatorController();
 player.addControl(animator)
@@ -113,27 +126,27 @@ animator.setBool("isRunning", true);
 You can now access the AnimatorController variables to perform other actions such as turning on / off the sound of footsteps
 ```
 public class FootstepsControl extends AbstractControl {
-	
-	private AnimatorController animator;
-	private AudioNode footstepsSFX;
-	
-	...
-	
-	@Override
-	public void controlUpdate(float tpf) {
-		if (animator.getBool("isRunning")) {
-			footstepsSFX.play();
-		} else {
-			footstepsSFX.stop();
-		}
-	}
-	
+
+    private AnimatorController animator;
+    private AudioNode footstepsSFX;
+
+    ...
+
+    @Override
+    public void controlUpdate(float tpf) {
+        if (animator.getBool("isRunning")) {
+            footstepsSFX.play();
+        } else {
+            footstepsSFX.stop();
+        }
+    }
+
 }
 
 ```
 
 ## Usage example 3: Trigger parameter
-Trigger variables only work with `AnimatorConditionMode.If`
+Trigger variables only work with `AnimatorConditionMode.If`and do not need a threshold value that can be set to 0 as it will be ignored.
 If you have to wait for an animation to finish before transitioning to another state, specify in the transition the percentage of completion between 0 and 1 that the animation must perform before changing state.
 
 ```
@@ -160,4 +173,20 @@ sm.setDefaultState(idle);
 
 // Then activate the trigger in the PlayerControl
 animator.setTrigger("isJumping");		
+```
+
+Then activate the trigger in the PlayerControl
+```
+public class PlayerControl extends AbstractControl implements ActionListener {
+
+    @Override
+    public void onAction(String name, boolean isPressed, float tpf) {
+            //To change body of generated methods, choose Tools | Templates.
+            if (name.equals(InputMapping.JUMP) && isPressed) {
+                animator.setTrigger("isJumping");
+            }
+        }
+
+        ...
+}
 ```

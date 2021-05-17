@@ -116,7 +116,7 @@ AnimatorStateTransition runToIdle = run.addTransition(idle);
 // the threshold can be set to zero because it will be ignored
 runToIdle.addCondition(AnimatorConditionMode.IfNot, 0, "isRunning"); 
 
-// set an initial state.
+// set the initial state.
 sm.setDefaultState(idle);
 
 // Then activate the transition in the PlayerControl
@@ -168,11 +168,8 @@ runToJump.addCondition(AnimatorConditionMode.If, 0, "isJumping");
 // execute 90% of the jump animation before returning to idle state
 AnimatorStateTransition jumpToIdle = jump.addTransition(idle, 0.90f); 
 
-// set an initial state.
-sm.setDefaultState(idle);
-
-// Then activate the trigger in the PlayerControl
-animator.setTrigger("isJumping");		
+// set the initial state.
+sm.setDefaultState(idle);	
 ```
 
 Then activate the trigger in the PlayerControl

@@ -4,7 +4,7 @@ A common task in game animation is to blend between two or more similar motions.
 // Define states for animations.
 AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
 AnimatorStateMachine sm = layer0.getStateMachine();
-AnimatorState idle = sm.addState("Idle", AnimDefs.RifleIdle);
+AnimatorState idle = sm.addState("Idle", "RifleIdle");
 
 // Create blend tree with the minimum and maximum threshold for the LinearBlendSpace class
 BlendTree tree = new BlendTree(0, 1);

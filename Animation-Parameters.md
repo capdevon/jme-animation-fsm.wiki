@@ -6,7 +6,7 @@ They can be of four basic types:
 * Bool - true or false value
 * Trigger - a boolean parameter that is reset by the controller when consumed by a transition
 
-Parameters can be assigned values from a script using functions in the AnimatorController class: SetFloat, SetInteger, SetBool, SetTrigger.
+Parameters can be assigned values from a script using functions in the `AnimatorController` class: `setFloat`, `setInt`, `setBool`, `setTrigger` and `resetTrigger`.
 
 ### Usage Example 1: Int and Float parameters
 Variables of type Float can be configured with the following conditions and require a threshold value:

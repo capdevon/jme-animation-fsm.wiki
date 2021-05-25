@@ -5,7 +5,7 @@ On each layer, you can specify the mask (the part of the animated model on which
 SkinningControl skeleton = mySpatial.getControl(SkinningControl.class);
 
 AnimMaskBuilder avatarMask = new AnimMaskBuilder(skeleton.getArmature());
-avatarMask.addFromJoint("Armature_mixamorig:" + MixamoBodyBones.Spine);
+avatarMask.addFromJoint("Spine");
 
 // Define a layer that acts on an AnimationMask
 AnimatorControllerLayer layer1 = animator.addLayer("Reloading", avatarMask);

@@ -1,5 +1,3 @@
-# AnimatorControllerParameter
-
 ## AnimatorControllerParameterType
 
 ### Usage Example 1: Int and Float parameters

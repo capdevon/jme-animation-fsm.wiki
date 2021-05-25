@@ -9,7 +9,7 @@ A few examples for the use of this feature might be to:
 State Machine Behaviours can be created and added to states in a very simple way.
 
 ```
-        // Create the controller and the parameters
+        // Get AnimComposer from your model
         AnimComposer composer = mySpatial.getControl(AnimComposer.class);
 
         // Create the controller and the parameters

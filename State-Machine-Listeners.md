@@ -3,7 +3,7 @@ Global event listeners can be defined for the state machine. These listeners wil
 We need to define a listener by extending StateMachineListener:
 
 ```
-public class BossAI extends AbstractControl implements StateMachineListenerAdapter {
+public class BossAI extends AbstractControl implements StateMachineListener {
 
     @Override
     public void stateChanged(AnimatorState from, AnimatorState to) {

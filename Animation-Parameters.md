@@ -20,14 +20,14 @@ Variables of type Int can be configured with the following conditions and requir
 *  `AnimatorConditionMode.NotEquals`
 ```
 // Create the controller and add it to the player node. The controller will look for the AnimComposer in the node and its children.
-AnimatorController animator = new AnimatorController();
+AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator);
 
 // Create the parameters by which you want to control the transitions between states.
 animator.addParameter("moveSpeed", AnimatorControllerParameterType.Float);
 
 // Define states for animations.
-AnimatorStateMachine sm = animator.getStateMachine();
+AnimatorStateMachine sm = animator.getLayer(AnimComposer.DEFAULT_LAYER).getStateMachine();
 AnimatorState idle = sm.addState("IdleState", "idle");
 AnimatorState walk = sm.addState("WalkState", "walking_inPlace");
 
@@ -104,13 +104,13 @@ Variables of type Boolean can be configured with the following conditions and do
 *  `AnimatorConditionMode.If`
 *  `AnimatorConditionMode.IfNot`
 ```
-AnimatorController animator = new AnimatorController();
+AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator)
 
 animator.addParameter("isRunning", AnimatorControllerParameterType.Bool);
 
 // Define states for animations.
-AnimatorStateMachine sm = animator.getStateMachine();
+AnimatorStateMachine sm = animator.getLayer(AnimComposer.DEFAULT_LAYER).getStateMachine();
 AnimatorState idle = sm.addState("IdleState", "idle");
 AnimatorState run = sm.addState("RunnigState", "running_inPlace");
 
@@ -158,13 +158,13 @@ Trigger variables only work with `AnimatorConditionMode.If` and do not need a th
 If you have to wait for an animation to finish before transitioning to another state, specify in the transition the percentage of completion between 0 and 1 that the animation must perform before changing state.
 
 ```
-AnimatorController animator = new AnimatorController();
+AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator);
 
 animator.addParameter("isJumping", AnimatorControllerParameterType.Trigger);
 		
 // Define states for animations.
-AnimatorStateMachine sm = animator.getStateMachine();
+AnimatorStateMachine sm = animator.getLayer(AnimComposer.DEFAULT_LAYER).getStateMachine();
 AnimatorState idle = sm.addState("IdleState", "idle");
 AnimatorState jump = sm.addState("JumpState", "jump_inPlace");
 

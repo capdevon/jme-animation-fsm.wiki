@@ -46,3 +46,24 @@ State Machine Behaviours can be created and added to states in a very simple way
         // set the initial state.
         sm.setDefaultState(patrol);
 ```
+
+```
+public class PatrolState implements StateMachineBehaviour {
+
+    @Override
+    public void onStateEnter(AnimatorController animator) {
+        //do something...
+    }
+
+    @Override
+    public void onStateUpdate(AnimatorController animator, float tpf) {
+        //do something...
+    }
+
+    @Override
+    public void onStateExit(AnimatorController animator) {
+        //do something...
+    }
+
+}
+```

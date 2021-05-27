@@ -40,7 +40,7 @@ Use the following properties to adjust the transition and how it blends between 
 | hasExitTime | When active the transition will have an exit time condition. |
 | mute | Mutes the transition. The transition will never occur. |
 | destinationState| The destination state of the transition. |
-| conditions | conditions that need to be met for a transition to happen. |
+| conditions | Conditions that need to be met for a transition to happen. |
 
 ### Conditions
 

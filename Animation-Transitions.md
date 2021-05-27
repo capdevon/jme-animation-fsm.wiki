@@ -1,4 +1,4 @@
-State Machine Transitions exist to help you simplify large or complex State Machines. They allow you to have a higher level of abstraction over the state machine logic.
+Animation transitions allow the state machine to switch or blend from one animation state to another. Transitions define not only how long the blend between states should take, but also under what conditions they should activate. You can set up a transition to occur only when certain conditions are true. To set up these conditions, specify values of parameters in the **Animator Controller**.
 
 ```
         // Create the controller and the parameters
@@ -28,4 +28,32 @@ State Machine Transitions exist to help you simplify large or complex State Mach
         
         // set the initial state.
         sm.setDefaultState(idle);
+```
+
+Use the following properties to adjust the transition and how it blends between the current and next state.
+
+```
+    //The time at which the destination state will start.
+    protected float offset = 0;
+
+    //The duration of the transition.
+    protected float duration = 0.25f;
+
+    //Determines whether the duration of the transition is reported in a fixed duration in seconds or as a normalized time.
+    protected boolean hasFixedDuration = true;
+
+    //If AnimatorStateTransition.hasExitTime is true, exitTime represents the exact time at which the transition can take effect.
+    protected float exitTime = 0.75f;
+
+    //When active the transition will have an exit time condition.
+    protected boolean hasExitTime = false;
+
+    //Mutes the transition. The transition will never occur.
+    protected boolean mute = false;
+
+    //The destination state of the transition.
+    protected AnimatorState destinationState;
+
+    //AnimatorCondition conditions that need to be met for a transition to happen.
+    protected List<AnimatorCondition> conditions = new ArrayList<>();
 ```

@@ -14,7 +14,7 @@ AnimatorControllerLayer layer1 = animator.addLayer("Reloading", avatarMask);
 
 ![Armature](https://github.com/capdevon/jme-capdevon-examples/blob/main/uml/Armature.png)
 
-Here is the list of bones of the skeleton of a model from the Mixamo site:
+Here is the list of bones of the skeleton of a model from the [Mixamo](https://www.mixamo.com) site:
 
 ```
 public interface MixamoBodyBones {

@@ -32,28 +32,24 @@ Animation transitions allow the state machine to switch or blend from one animat
 
 Use the following properties to adjust the transition and how it blends between the current and next state.
 
-```
-    //The time at which the destination state will start.
-    protected float offset = 0;
+| Property | Function |
+| --- | --- |
+| offset | The time at which the destination state will start. Default is 0 |
+| duration | The duration of the transition. Default is 0.25 |
+| exitTime | If hasExitTime is true, this value represents the exact time at which the transition can take effect. This is represented in normalized time (for example, an exit time of 0.75 means that on the first frame where 75% of the animation has played, the Exit Time condition is true). |
+| hasExitTime | When active the transition will have an exit time condition. |
+| mute | Mutes the transition. The transition will never occur. |
+| destinationState| The destination state of the transition. |
+| conditions | conditions that need to be met for a transition to happen. |
 
-    //The duration of the transition.
-    protected float duration = 0.25f;
+### Conditions
 
-    //Determines whether the duration of the transition is reported in a fixed duration in seconds or as a normalized time.
-    protected boolean hasFixedDuration = true;
+A transition can have a single condition, multiple conditions, or no conditions at all. If your transition has no conditions, the API only considers the `exitTime`, and the transition occurs when the exit time is reached. If your transition has one or more conditions, the conditions must all be met before the transition is triggered. 
 
-    //If AnimatorStateTransition.hasExitTime is true, exitTime represents the exact time at which the transition can take effect.
-    protected float exitTime = 0.75f;
+A condition consists of:
 
-    //When active the transition will have an exit time condition.
-    protected boolean hasExitTime = false;
+- An event parameter (the value considered in the condition).
+- A conditional predicate (if needed,for example, ‘less than’ or ‘greater than’ for floats).
+- A parameter value (if needed).
 
-    //Mutes the transition. The transition will never occur.
-    protected boolean mute = false;
-
-    //The destination state of the transition.
-    protected AnimatorState destinationState;
-
-    //AnimatorCondition conditions that need to be met for a transition to happen.
-    protected List<AnimatorCondition> conditions = new ArrayList<>();
-```
+If `hasExitTime` is enabled for the transition and has one or more conditions, these conditions are only checked after the exit time of the state. This allows you to ensure that your transition only occurs during a certain portion of the animation.

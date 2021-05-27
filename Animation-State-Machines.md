@@ -5,5 +5,6 @@ The basic idea is that a character is engaged in some particular kind of action 
 
 The states and transitions of a state machine can be represented using a graph diagram, where the nodes represent the states and the arcs (arrows between nodes) represent the transitions. You can think of the current state as being a marker or highlight that is placed on one of the nodes and can then only jump to another node along one of the arrows.
 
+![](https://github.com/capdevon/jme-capdevon-examples/blob/main/uml/fsm.jpg)
 
 The importance of state machines for animation is that they can be designed and updated quite easily with relatively little coding. Each state has a Motion associated with it that will play whenever the machine is in that state. This enables an animator or designer to define the possible sequences of character actions and animations without being concerned about how the code will work.

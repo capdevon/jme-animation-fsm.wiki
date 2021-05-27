@@ -4,6 +4,7 @@ On each layer, you can specify the mask (the part of the animated model on which
 ```
 SkinningControl skeleton = mySpatial.getControl(SkinningControl.class);
 
+// Add a joint and all its sub armature joints to be influenced by this animation mask.
 AnimMaskBuilder avatarMask = new AnimMaskBuilder(skeleton.getArmature());
 avatarMask.addFromJoint("Spine");
 

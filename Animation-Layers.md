@@ -17,30 +17,30 @@ AnimatorControllerLayer layer1 = animator.addLayer("Reloading", avatarMask);
 Here is the list of bones of the skeleton of a model from the Mixamo site:
 
 ```
-public interface MixamoBodyBones {
+interface MixamoBodyBones {
 
-    public final String Head            = "Head";
-    public final String HeadTop_End     = "HeadTop_End";
-    public final String Hips            = "Hips";
-    public final String LeftArm         = "LeftArm";
-    public final String LeftEye         = "LeftEye";
-    public final String LeftFoot        = "LeftFoot";
-    public final String LeftForeArm     = "LeftForeArm";
-    public final String LeftHand        = "LeftHand";
-    public final String LeftLeg         = "LeftLeg";
-    public final String LeftShoulder    = "LeftShoulder";
-    public final String LeftUpLeg       = "LeftUpLeg";
-    public final String Neck            = "Neck";
-    public final String RightArm        = "RightArm";
-    public final String RightEye        = "RightEye";
-    public final String RightFoot       = "RightFoot";
-    public final String RightForeArm    = "RightForeArm";
-    public final String RightHand       = "RightHand";
-    public final String RightLeg        = "RightLeg";
-    public final String RightShoulder   = "RightShoulder";
-    public final String RightUpLeg      = "RightUpLeg";
-    public final String Spine           = "Spine";
-    public final String Spine1          = "Spine1";
-    public final String Spine2          = "Spine2";
+    final String Head            = "Head";
+    final String HeadTop_End     = "HeadTop_End";
+    final String Hips            = "Hips";
+    final String LeftArm         = "LeftArm";
+    final String LeftEye         = "LeftEye";
+    final String LeftFoot        = "LeftFoot";
+    final String LeftForeArm     = "LeftForeArm";
+    final String LeftHand        = "LeftHand";
+    final String LeftLeg         = "LeftLeg";
+    final String LeftShoulder    = "LeftShoulder";
+    final String LeftUpLeg       = "LeftUpLeg";
+    final String Neck            = "Neck";
+    final String RightArm        = "RightArm";
+    final String RightEye        = "RightEye";
+    final String RightFoot       = "RightFoot";
+    final String RightForeArm    = "RightForeArm";
+    final String RightHand       = "RightHand";
+    final String RightLeg        = "RightLeg";
+    final String RightShoulder   = "RightShoulder";
+    final String RightUpLeg      = "RightUpLeg";
+    final String Spine           = "Spine";
+    final String Spine1          = "Spine1";
+    final String Spine2          = "Spine2";
 }
 ```

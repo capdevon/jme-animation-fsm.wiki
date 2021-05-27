@@ -1,10 +1,10 @@
 Animation Parameters are variables that are defined within an Animator Controller that can be accessed and assigned values from scripts. This is how a script can control or affect the flow of the state machine. For example, a script can set a parameter to control a Blend Tree.
 
 They can be of four basic types:
-* Integer - a whole number
-* Float - a number with a fractional part
-* Bool - true or false value
-* Trigger - a boolean parameter that is reset by the controller when consumed by a transition
+* *Integer* - a whole number
+* *Float* - a number with a fractional part
+* *Bool* - true or false value
+* *Trigger* - a boolean parameter that is reset by the controller when consumed by a transition
 
 Parameters can be assigned values from a script using functions in the `AnimatorController` class: `setFloat`, `setInt`, `setBool`, `setTrigger` and `resetTrigger`.
 

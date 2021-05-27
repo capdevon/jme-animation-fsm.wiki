@@ -13,10 +13,10 @@ BlendTree tree = new BlendTree(0, 1);
 tree.setBlendParameter("moveSpeed");
 
 // set the animation speed to 1 if the moveSpeed parameter is less than 0.5
-tree.addChild(AnimDefs.RifleWalk, 0.5f).setTimeScale(1f);
+tree.addChild("RifleWalk", 0.5f).setTimeScale(1f);
 
 // set the animation speed to 2 if the moveSpeed parameter is between 0.5f and 1
-tree.addChild(AnimDefs.RifleRun, 1f).setTimeScale(2f);
+tree.addChild("RifleRun", 1f).setTimeScale(2f);
 
 // Create the state from the blend tree
 AnimatorState walk = sm.createBlendTree("Walk", tree);

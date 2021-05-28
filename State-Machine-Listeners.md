@@ -3,7 +3,7 @@ Global event listeners can be defined for the state machine. These listeners wil
 We need to define a listener by extending StateMachineListener:
 
 ```
-public class BossAI extends AbstractControl implements StateMachineListener {
+public class AIControl extends AbstractControl implements StateMachineListener {
 
     @Override
     public void stateChanged(AnimatorState from, AnimatorState to) {
@@ -20,4 +20,21 @@ public class BossAI extends AbstractControl implements StateMachineListener {
         //do something...
     }
 }
+```
+
+```
+Node enemy = ...;
+AnimComposer composer = enemy.getControl(AnimComposer.class);
+
+// Create the controller and the parameters
+AnimatorController animator = new AnimatorController(composer);
+enemy.addControl(animator);
+
+// Define states for animations.
+AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
+AnimatorStateMachine sm = layer0.getStateMachine();
+
+AIControl aiControl = new AIControl();
+enemy.addControl(aiControl);
+sm.addListener(aiControl);
 ```

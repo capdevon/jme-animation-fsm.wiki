@@ -26,11 +26,10 @@ public class AIControl extends AbstractControl implements StateMachineListener {
 Node enemy = ...;
 AnimComposer composer = enemy.getControl(AnimComposer.class);
 
-// Create the controller and the parameters
+// Create the controller
 AnimatorController animator = new AnimatorController(composer);
 enemy.addControl(animator);
 
-// Define states for animations.
 AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
 AnimatorStateMachine sm = layer0.getStateMachine();
 

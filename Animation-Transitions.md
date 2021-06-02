@@ -2,7 +2,7 @@ Animation transitions allow the state machine to switch or blend from one animat
 
 For example, your character might have a "patrolling" state and a "sleeping" state. You could set the transition between patrolling and sleeping to occur only when an "alertness" parameter value drops below a certain level.
 
-```
+```java
         // Create the controller and the parameters
         AnimatorController animator = new AnimatorController(animComposer);
         animator.addParameter("isRunning", AnimatorControllerParameterType.Bool);

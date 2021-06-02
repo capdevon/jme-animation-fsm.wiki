@@ -2,7 +2,7 @@ Global event listeners can be defined for the state machine. These listeners wil
 
 We need to define a listener by extending StateMachineListener:
 
-```
+```java
 public class AIControl extends AbstractControl implements StateMachineListener {
 
     @Override
@@ -22,7 +22,7 @@ public class AIControl extends AbstractControl implements StateMachineListener {
 }
 ```
 
-```
+```java
 Node enemy = ...;
 AnimComposer composer = enemy.getControl(AnimComposer.class);
 

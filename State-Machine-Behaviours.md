@@ -8,7 +8,7 @@ A few examples for the use of this feature might be to:
 
 State Machine Behaviours can be created and added to states in a very simple way.
 
-```
+```java
         // Get AnimComposer from your model
         AnimComposer composer = mySpatial.getControl(AnimComposer.class);
 
@@ -47,7 +47,7 @@ State Machine Behaviours can be created and added to states in a very simple way
         sm.setDefaultState(patrol);
 ```
 
-```
+```java
 public class PatrolState implements StateMachineBehaviour {
 
     @Override

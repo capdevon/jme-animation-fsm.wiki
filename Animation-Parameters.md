@@ -18,7 +18,7 @@ Variables of type Int can be configured with the following conditions and requir
 *  `AnimatorConditionMode.Less`
 *  `AnimatorConditionMode.Equals`
 *  `AnimatorConditionMode.NotEquals`
-```
+```java
 // Create the controller and add it to the player node. The controller will look for the AnimComposer in the node and its children.
 AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator);
@@ -46,7 +46,7 @@ sm.setDefaultState(idle);
 
 Now you can control the state machine through the parameters you defined earlier..
 	
-```
+```java
 public class PlayerMovementControl extends AbstractControl {
 
     private Camera camera;
@@ -103,7 +103,7 @@ public class PlayerMovementControl extends AbstractControl {
 Variables of type Boolean can be configured with the following conditions and do not need a threshold value that can be set to 0 as it will be ignored:
 *  `AnimatorConditionMode.If`
 *  `AnimatorConditionMode.IfNot`
-```
+```java
 AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator)
 
@@ -132,7 +132,7 @@ animator.setBool("isRunning", true);
 ```
 
 You can now access the AnimatorController variables to perform other actions such as turning on / off the sound of footsteps
-```
+```java
 public class FootstepsControl extends AbstractControl {
 
     private AnimatorController animator;
@@ -157,7 +157,7 @@ public class FootstepsControl extends AbstractControl {
 Trigger variables only work with `AnimatorConditionMode.If` and do not need a threshold value that can be set to 0 as it will be ignored.
 If you have to wait for an animation to finish before transitioning to another state, specify in the transition the percentage of completion between 0 and 1 that the animation must perform before changing state.
 
-```
+```java
 AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator);
 
@@ -181,7 +181,7 @@ sm.setDefaultState(idle);
 ```
 
 Then activate the trigger in the PlayerControl
-```
+```java
 public class PlayerControl extends AbstractControl implements ActionListener {
 
     @Override

@@ -6,7 +6,7 @@ It is important to distinguish between Transitions and Blend Trees. While both a
 
 * **Blend Trees** are used for allowing multiple animations to be blended smoothly by incorporating parts of them all to varying degrees. The amount that each of the motions contributes to the final effect is controlled using a blending parameter, which is just one of the numeric animation parameters associated with the Animator Controller. In order for the blended motion to make sense, the motions that are blended must be of similar nature and timing. Blend Trees are a special type of state in an Animation State Machine.
 
-```
+```java
 // Define states for animations.
 AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
 AnimatorStateMachine sm = layer0.getStateMachine();

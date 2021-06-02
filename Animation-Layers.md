@@ -1,7 +1,7 @@
 Use Animation Layers for managing complex state machines for different body parts. An example of this is if you have a lower-body layer for walking-jumping, and an upper-body layer for throwing objects / shooting.
 
 On each layer, you can specify the mask (the part of the animated model on which the animation would be applied).
-```
+```java
 SkinningControl skeleton = mySpatial.getControl(SkinningControl.class);
 
 // Add a joint and all its sub armature joints to be influenced by this animation mask.
@@ -16,7 +16,7 @@ AnimatorControllerLayer layer1 = animator.addLayer("Reloading", avatarMask);
 
 Here is the list of bones of the skeleton of a model from the [Mixamo](https://www.mixamo.com) site:
 
-```
+```java
 public interface MixamoBodyBones {
 
     public final String Head            = "Head";

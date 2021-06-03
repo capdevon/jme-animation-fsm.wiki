@@ -6,6 +6,10 @@ It is important to distinguish between Transitions and Blend Trees. While both a
 
 * **Blend Trees** are used for allowing multiple animations to be blended smoothly by incorporating parts of them all to varying degrees. The amount that each of the motions contributes to the final effect is controlled using a blending parameter, which is just one of the numeric animation parameters associated with the Animator Controller. In order for the blended motion to make sense, the motions that are blended must be of similar nature and timing. Blend Trees are a special type of state in an Animation State Machine.
 
+### 1D Blending
+The blending between animations is handled using linear interpolation (ie, the amount of each animation is an average of the separate animations weighted by the blending parameter).
+You can alter the "natural" speed of the animation clips using the `TimeScale`, so you could make the walk twice as fast by using a value of 2.0 as its speed.
+
 ```java
 // Define states for animations.
 AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
@@ -18,10 +22,10 @@ BlendTree tree = new BlendTree(0, 1);
 // Configure the name of the parameter that controls the mixing of animations.
 tree.setBlendParameter("moveSpeed");
 
-// set the animation speed to 1 if the moveSpeed parameter is less than 0.5
-tree.addChild("RifleWalk", 0.5f).setTimeScale(1f);
+// set the animation speed to 1 if the moveSpeed ​​parameter is close to the 0 threshold value
+tree.addChild("RifleWalk", 0f).setTimeScale(1f);
 
-// set the animation speed to 2 if the moveSpeed parameter is between 0.5f and 1
+// set the animation speed to 2 if the moveSpeed ​​parameter is close to the 1 threshold value
 tree.addChild("RifleRun", 1f).setTimeScale(2f);
 
 // Create the state from the blend tree
@@ -36,4 +40,36 @@ walkToIdle.addCondition(AnimatorConditionMode.Less, 0.05f, "moveSpeed");
 
 // set the initial state.
 sm.setDefaultState(idle);
+```
+
+### 2D Blending
+```java
+// Create the controller and the parameters
+AnimatorController animator = new AnimatorController(AnimUtils.getAnimControl(player));
+animator.addParameter("vSpeed", AnimatorControllerParameterType.Float);
+animator.addParameter("hSpeed", AnimatorControllerParameterType.Float);
+player.addControl(animator);
+
+// Define states for animations.
+AnimatorStateMachine sm = animator.getLayer(0).getStateMachine();
+
+BlendTree tree = new BlendTree();
+tree.setBlendType(BlendTreeType.SimpleDirectional2D);
+// Configure the name of the parameter that controls the mixing of animations.
+tree.setBlendParameter("hSpeed");
+tree.setBlendParameterY("vSpeed");
+tree.addChild(AnimDefs.IdleAiming, new Vector2f(0, 0));
+tree.addChild(AnimDefs.Walk_FW, new Vector2f(0, 1));
+tree.addChild(AnimDefs.Walk_BW, new Vector2f(0, -1));
+tree.addChild(AnimDefs.Walk_L, new Vector2f(-1, 0));
+tree.addChild(AnimDefs.Walk_R, new Vector2f(1, 0));
+tree.addChild(AnimDefs.Walk_FWL, new Vector2f(-1, 1));
+tree.addChild(AnimDefs.Walk_FWR, new Vector2f(1, 1));
+tree.addChild(AnimDefs.Walk_BWL, new Vector2f(-1, -1));
+tree.addChild(AnimDefs.Walk_BWR, new Vector2f(1, 1));
+// Create the state from the blend tree
+AnimatorState walk = sm.createBlendTree("BlendTree-Walk", tree);
+
+// set the initial state.
+sm.setDefaultState(walk);
 ```

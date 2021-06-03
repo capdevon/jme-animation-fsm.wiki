@@ -46,13 +46,13 @@ sm.setDefaultState(idle);
 ### 2D Blending
 Used when your motions represent different directions, such as “walk forward”, “walk backward”, “walk left”, and “walk right”, or “aim up”, “aim down”, “aim left”, and “aim right”. Optionally a single motion at position (0, 0) can be included, such as “idle” or “aim straight”
 
-After setting the Blend Type, the first thing you need is to select the two Animation Parameters that will control this Blend Tree. In this example, the parameters are **velocityZ** (strafing) and **velocityZ** (forward speed).
+After setting the Blend Type, the first thing you need is to select the two Animation Parameters that will control this Blend Tree. In this example, the parameters are **velocityX** (strafing) and **velocityZ** (forward speed).
 
 ```java
 // Create the controller and the parameters
 AnimatorController animator = new AnimatorController(animComposer);
-animator.addParameter("velocityZ", AnimatorControllerParameterType.Float);
 animator.addParameter("velocityX", AnimatorControllerParameterType.Float);
+animator.addParameter("velocityZ", AnimatorControllerParameterType.Float);
 player.addControl(animator);
 
 // Define states for animations.
@@ -61,8 +61,8 @@ AnimatorStateMachine sm = animator.getLayer(0).getStateMachine();
 BlendTree tree = new BlendTree();
 tree.setBlendType(BlendTreeType.SimpleDirectional2D);
 // Configure the name of the parameter that controls the mixing of animations.
-tree.setBlendParameter("velocityZ");
-tree.setBlendParameterY("velocityX");
+tree.setBlendParameter("velocityX");
+tree.setBlendParameterY("velocityZ");
 tree.addChild(AnimDefs.IdleAiming, new Vector2f(0, 0));
 tree.addChild(AnimDefs.Walk_FW, new Vector2f(0, 1));
 tree.addChild(AnimDefs.Walk_BW, new Vector2f(0, -1));

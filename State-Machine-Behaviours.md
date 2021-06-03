@@ -9,42 +9,42 @@ A few examples for the use of this feature might be to:
 State Machine Behaviours can be created and added to states in a very simple way.
 
 ```java
-        // Get AnimComposer from your model
-        AnimComposer composer = mySpatial.getControl(AnimComposer.class);
+// Get AnimComposer from your model
+AnimComposer composer = mySpatial.getControl(AnimComposer.class);
 
-        // Create the controller and the parameters
-        AnimatorController animator = new AnimatorController(composer);
-        animator.addParameter("distance", AnimatorControllerParameterType.Float);
-        soldier.addControl(animator);
-        
-        // Define states for animations.
-        AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
-        AnimatorStateMachine sm = layer0.getStateMachine();
-        
-        AnimatorState patrol = sm.addState("Patrol", AnimDefs.WalkWithRifle);
-        patrol.addStateMachineBehaviour(new PatrolState());
-        
-        AnimatorState chase = sm.addState("Chase", AnimDefs.RifleRun);
-        chase.addStateMachineBehaviour(new ChaseState());
-        
-        AnimatorState attack = sm.addState("Attack", AnimDefs.FiringRifleAuto);
-        attack.addStateMachineBehaviour(new AttackState());
-        
-        // Define the transitions and conditions for each state
-        AnimatorStateTransition patrolToChase = patrol.addTransition(chase);
-        patrolToChase.addCondition(AnimatorConditionMode.Less, 12f, "distance");
-        
-        AnimatorStateTransition chaseToPatrol = chase.addTransition(patrol);
-        chaseToPatrol.addCondition(AnimatorConditionMode.Greater, 12f, "distance");
-        
-        AnimatorStateTransition chaseToAttack = chase.addTransition(attack);
-        chaseToAttack.addCondition(AnimatorConditionMode.Less, 5f, "distance");
-        
-        AnimatorStateTransition attackToChase = attack.addTransition(chase);
-        attackToChase.addCondition(AnimatorConditionMode.Greater, 6f, "distance");
-        
-        // set the initial state.
-        sm.setDefaultState(patrol);
+// Create the controller and the parameters
+AnimatorController animator = new AnimatorController(composer);
+animator.addParameter("distance", AnimatorControllerParameterType.Float);
+soldier.addControl(animator);
+
+// Define states for animations.
+AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
+AnimatorStateMachine sm = layer0.getStateMachine();
+
+AnimatorState patrol = sm.addState("Patrol", AnimDefs.WalkWithRifle);
+patrol.addStateMachineBehaviour(new PatrolState());
+
+AnimatorState chase = sm.addState("Chase", AnimDefs.RifleRun);
+chase.addStateMachineBehaviour(new ChaseState());
+
+AnimatorState attack = sm.addState("Attack", AnimDefs.FiringRifleAuto);
+attack.addStateMachineBehaviour(new AttackState());
+
+// Define the transitions and conditions for each state
+AnimatorStateTransition patrolToChase = patrol.addTransition(chase);
+patrolToChase.addCondition(AnimatorConditionMode.Less, 12f, "distance");
+
+AnimatorStateTransition chaseToPatrol = chase.addTransition(patrol);
+chaseToPatrol.addCondition(AnimatorConditionMode.Greater, 12f, "distance");
+
+AnimatorStateTransition chaseToAttack = chase.addTransition(attack);
+chaseToAttack.addCondition(AnimatorConditionMode.Less, 5f, "distance");
+
+AnimatorStateTransition attackToChase = attack.addTransition(chase);
+attackToChase.addCondition(AnimatorConditionMode.Greater, 6f, "distance");
+
+// set the initial state.
+sm.setDefaultState(patrol);
 ```
 
 ```java

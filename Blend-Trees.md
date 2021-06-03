@@ -11,25 +11,26 @@ The blending between animations is handled using linear interpolation (ie, the a
 You can alter the "natural" speed of the animation clips using the `TimeScale`, so you could make the walk twice as fast by using a value of 2.0 as its speed.
 
 ```java
+// Create the controller and the parameters
+AnimatorController animator = new AnimatorController(AnimUtils.getAnimControl(player));
+animator.addParameter("moveSpeed", AnimatorControllerParameterType.Float);
+player.addControl(animator);
+
 // Define states for animations.
-AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
-AnimatorStateMachine sm = layer0.getStateMachine();
+AnimatorStateMachine sm = animator.getLayer(0).getStateMachine();
 AnimatorState idle = sm.addState("Idle", "RifleIdle");
 
 // Create blend tree with the minimum and maximum threshold for the LinearBlendSpace class
 BlendTree tree = new BlendTree(0, 1);
-
 // Configure the name of the parameter that controls the mixing of animations.
 tree.setBlendParameter("moveSpeed");
-
 // set the animation speed to 1 if the moveSpeed ​​parameter is close to the 0 threshold value
 tree.addChild("RifleWalk", 0f).setTimeScale(1f);
-
 // set the animation speed to 2 if the moveSpeed ​​parameter is close to the 1 threshold value
 tree.addChild("RifleRun", 1f).setTimeScale(2f);
 
 // Create the state from the blend tree
-AnimatorState walk = sm.createBlendTree("Walk", tree);
+AnimatorState walk = sm.createBlendTree("BlendTree-Walk", tree);
 
 // Define the transitions and conditions for each state
 AnimatorStateTransition idleToWalk = idle.addTransition(walk);

@@ -12,7 +12,7 @@ You can alter the "natural" speed of the animation clips using the `TimeScale`, 
 
 ```java
 // Create the controller and the parameters
-AnimatorController animator = new AnimatorController(AnimUtils.getAnimControl(player));
+AnimatorController animator = new AnimatorController(animComposer);
 animator.addParameter("moveSpeed", AnimatorControllerParameterType.Float);
 player.addControl(animator);
 
@@ -50,7 +50,7 @@ After setting the Blend Type, the first thing you need is to select the two Anim
 
 ```java
 // Create the controller and the parameters
-AnimatorController animator = new AnimatorController(AnimUtils.getAnimControl(player));
+AnimatorController animator = new AnimatorController(animComposer);
 animator.addParameter("velocityZ", AnimatorControllerParameterType.Float);
 animator.addParameter("velocityX", AnimatorControllerParameterType.Float);
 player.addControl(animator);

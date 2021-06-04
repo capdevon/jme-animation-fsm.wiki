@@ -65,15 +65,15 @@ tree.setBlendType(BlendTreeType.SimpleDirectional2D);
 // Configure the name of the parameter that controls the mixing of animations.
 tree.setBlendParameter("velocityX");
 tree.setBlendParameterY("velocityZ");
-tree.addChild(AnimDefs.IdleAiming, new Vector2f(0, 0));
-tree.addChild(AnimDefs.Walk_FW, new Vector2f(0, 1));
-tree.addChild(AnimDefs.Walk_BW, new Vector2f(0, -1));
-tree.addChild(AnimDefs.Walk_L, new Vector2f(-1, 0));
-tree.addChild(AnimDefs.Walk_R, new Vector2f(1, 0));
-tree.addChild(AnimDefs.Walk_FWL, new Vector2f(-1, 1));
-tree.addChild(AnimDefs.Walk_FWR, new Vector2f(1, 1));
-tree.addChild(AnimDefs.Walk_BWL, new Vector2f(-1, -1));
-tree.addChild(AnimDefs.Walk_BWR, new Vector2f(1, 1));
+tree.addChild("IdleAiming", new Vector2f(0, 0));
+tree.addChild("Move_FW", new Vector2f(0, 1));
+tree.addChild("Move_BW", new Vector2f(0, -1));
+tree.addChild("Move_L", new Vector2f(-1, 0));
+tree.addChild("Move_R", new Vector2f(1, 0));
+tree.addChild("Move_FWL", new Vector2f(-1, 1));
+tree.addChild("Move_FWR", new Vector2f(1, 1));
+tree.addChild("Move_BWL", new Vector2f(-1, -1));
+tree.addChild("Move_BWR", new Vector2f(1, 1));
 // Create the state from the blend tree
 AnimatorState walk = sm.createBlendTree("BlendTree-Walk", tree);
 

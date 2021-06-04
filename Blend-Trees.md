@@ -81,4 +81,5 @@ AnimatorState walk = sm.createBlendTree("BlendTree-Walk", tree);
 sm.setDefaultState(walk);
 ```
 
+The behavior is almost similar to that of Unity
 ![blendtree2D](https://github.com/capdevon/jme-capdevon-examples/blob/main/uml/blendtree_example.png)

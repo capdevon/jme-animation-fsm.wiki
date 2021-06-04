@@ -18,8 +18,7 @@ animator.addParameter("distance", AnimatorControllerParameterType.Float);
 soldier.addControl(animator);
 
 // Define states for animations.
-AnimatorControllerLayer layer0 = animator.getLayer(AnimComposer.DEFAULT_LAYER);
-AnimatorStateMachine sm = layer0.getStateMachine();
+AnimatorStateMachine sm = animator.getLayer(0).getStateMachine();
 
 AnimatorState patrol = sm.addState("Patrol", AnimDefs.WalkWithRifle);
 patrol.addStateMachineBehaviour(new PatrolState());

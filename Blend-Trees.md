@@ -80,3 +80,5 @@ AnimatorState walk = sm.createBlendTree("BlendTree-Walk", tree);
 // set the initial state.
 sm.setDefaultState(walk);
 ```
+
+![blendtree2D](https://github.com/capdevon/jme-capdevon-examples/blob/main/uml/blendtree_example.png)

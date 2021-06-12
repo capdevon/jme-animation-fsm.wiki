@@ -2,14 +2,48 @@ Use Animation Layers for managing complex state machines for different body part
 
 On each layer, you can specify the mask (the part of the animated model on which the animation would be applied).
 ```java
+AnimComposer animComposer = mySpatial.getControl(AnimComposer.class);
 SkinningControl skeleton = mySpatial.getControl(SkinningControl.class);
 
+AnimatorController animator = new AnimatorController(animComposer);
+animator.addParameter("isRunning", AnimatorControllerParameterType.Bool);
+animator.addParameter("isReloading", AnimatorControllerParameterType.Trigger);
+player.addControl(animator);
+
+// Define states for layer 0
+//------------------------------------------------------------------------
+AnimatorStateMachine sm = animator.getLayer(0).getStateMachine();
+AnimatorState idle = sm.addState("Idle", AnimDefs.RifleAimingIdle);
+AnimatorState walk = sm.addState("Walk", AnimDefs.WalkWithRifle);
+
+AnimatorStateTransition idleToWalk = idle.addTransition(walk);
+idleToWalk.addCondition(AnimatorConditionMode.If, 0f, "isRunning");
+
+AnimatorStateTransition walkToIdle = walk.addTransition(idle);
+walkToIdle.addCondition(AnimatorConditionMode.IfNot, 0f, "isRunning");
+
+// set the initial state for state machine of layer0
+sm.setDefaultState(idle);
+
+// Define states for layer 1
+//------------------------------------------------------------------------
 // Add a joint and all its sub armature joints to be influenced by this animation mask.
 AnimMaskBuilder avatarMask = new AnimMaskBuilder(skeleton.getArmature());
 avatarMask.addFromJoint("Spine");
 
-// Define a layer that acts on an AnimationMask
 AnimatorControllerLayer layer1 = animator.addLayer("Reloading", avatarMask);
+AnimatorStateMachine sm1 = layer1.getStateMachine();
+AnimatorState empty = sm1.addState("Empty");
+AnimatorState reload = sm1.addState("Reload", AnimDefs.Reloading);
+
+AnimatorStateTransition emptyToReload = empty.addTransition(reload);
+emptyToReload.addCondition(AnimatorConditionMode.If, 0f, "isReloading");
+
+// execute 95% of the reloading animation before returning to idle state
+AnimatorStateTransition reloadToEmpty = reload.addTransition(empty, 0.95f);
+
+// set the initial state for state machine of layer1
+sm1.setDefaultState(empty);
 ```
 
 ![Armature](https://github.com/capdevon/jme-capdevon-examples/blob/main/uml/Armature.png)

@@ -2,8 +2,8 @@ Use Animation Layers for managing complex state machines for different body part
 
 On each layer, you can specify the mask (the part of the animated model on which the animation would be applied).
 ```java
-AnimComposer animComposer = mySpatial.getControl(AnimComposer.class);
-SkinningControl skeleton = mySpatial.getControl(SkinningControl.class);
+AnimComposer animComposer = myModel.getControl(AnimComposer.class);
+SkinningControl skeleton = myModel.cgetControl(SkinningControl.class);
 
 AnimatorController animator = new AnimatorController(animComposer);
 animator.addParameter("isRunning", AnimatorControllerParameterType.Bool);

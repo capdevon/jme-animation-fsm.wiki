@@ -23,7 +23,7 @@ public class AIControl extends AbstractControl implements StateMachineListener {
 ```
 
 ```java
-Node enemy = ...;
+Spatial enemy = ...;
 AnimComposer composer = enemy.getControl(AnimComposer.class);
 
 // Create the controller

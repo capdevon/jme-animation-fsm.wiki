@@ -9,13 +9,15 @@ A few examples for the use of this feature might be to:
 State Machine Behaviours can be created and added to states in a very simple way.
 
 ```java
+Spatial myModel = ...;
+
 // Get AnimComposer from your model
-AnimComposer composer = mySpatial.getControl(AnimComposer.class);
+AnimComposer composer = myModel.getControl(AnimComposer.class);
 
 // Create the controller and the parameters
 AnimatorController animator = new AnimatorController(composer);
 animator.addParameter("distance", AnimatorControllerParameterType.Float);
-soldier.addControl(animator);
+myModel.addControl(animator);
 
 // Define states for animations.
 AnimatorStateMachine sm = animator.getLayer(0).getStateMachine();

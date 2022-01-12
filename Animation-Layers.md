@@ -8,7 +8,7 @@ SkinningControl skeleton = myModel.cgetControl(SkinningControl.class);
 AnimatorController animator = new AnimatorController(animComposer);
 animator.addParameter("isRunning", AnimatorControllerParameterType.Bool);
 animator.addParameter("isReloading", AnimatorControllerParameterType.Trigger);
-player.addControl(animator);
+myModel.addControl(animator);
 
 // Define states for layer 0
 //------------------------------------------------------------------------

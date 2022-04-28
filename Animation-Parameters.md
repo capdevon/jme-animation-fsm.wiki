@@ -19,7 +19,7 @@ Variables of type Int can be configured with the following conditions and requir
 *  `AnimatorConditionMode.Equals`
 *  `AnimatorConditionMode.NotEquals`
 ```java
-// Create the controller and add it to the player node. The controller will look for the AnimComposer in the node and its children.
+// Create the controller and add it to the player node.
 AnimatorController animator = new AnimatorController(animComposer);
 player.addControl(animator);
 

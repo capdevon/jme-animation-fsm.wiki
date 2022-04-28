@@ -171,7 +171,7 @@ AnimatorState jump = sm.addState("JumpState", "jump_inPlace");
 AnimatorStateTransition idleToJump = idle.addTransition(jump);
 // changes state when the 'isJumping' parameter is activated by the trigger 
 // the threshold can be set to zero because it will be ignored
-runToJump.addCondition(AnimatorConditionMode.If, 0, "isJumping"); 
+idleToJump.addCondition(AnimatorConditionMode.If, 0, "isJumping"); 
 
 // execute 90% of the jump animation before returning to idle state
 AnimatorStateTransition jumpToIdle = jump.addTransition(idle, 0.90f); 

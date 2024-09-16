@@ -1,6 +1,6 @@
 **Wiki**
 
-* [Home](https://github.com/capdevon/jme-capdevon-examples/wiki)
+* [Home](https://github.com/capdevon/jme-animation-fsm/wiki)
 
 **Getting Started**
 
